@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота №5 — Webpack + Sass</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__container">
+        <a href="#" class="header__logo">
+          <span>TaskHub</span>
+        </a>
+        <nav class="header__nav">
+          <a href="#catalog" class="header__link header__link--active">Каталог</a>
+          <a href="#api-info" class="header__link">API</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <h1 class="hero__title">Збирання проєкту засобами Webpack 5 та Sass</h1>
+        <p class="hero__subtitle">
+          Варіант 2: MiniCssExtractPlugin, поділ коду (splitChunks), псевдонім шляхів @, ESLint + Prettier
+        </p>
+        <div class="hero__meta" id="env-info"></div>
+      </section>
+
+      <section class="controls" id="catalog">
+        <input
+          type="text"
+          id="search-input"
+          class="controls__input"
+          placeholder="Пошук елементів..."
+        />
+        <select id="filter-select" class="controls__select">
+          <option value="all">Усі категорії</option>
+          <option value="frontend">Frontend</option>
+          <option value="backend">Backend</option>
+          <option value="tools">Tools</option>
+        </select>
+        <button id="reload-btn" class="button button--primary" type="button">
+          Оновити дані
+        </button>
+      </section>
+
+      <section class="card-grid" id="card-grid" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer" id="api-info">
+      <p class="footer__text">Лабораторна робота №5 • Варіант 2 (Webpack + Sass + MiniCssExtractPlugin)</p>
+    </footer>
+  </body>
+</html>
