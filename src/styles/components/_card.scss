@@ -1,0 +1,132 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: v.$gap * 1.5 v.$gap;
+}
+
+.hero {
+  margin-bottom: v.$gap * 1.5;
+
+  &__title {
+    margin: 0 0 0.5rem;
+    font-size: m.rem(28);
+  }
+
+  &__subtitle {
+    margin: 0 0 0.75rem;
+    color: v.$color-muted;
+  }
+
+  &__meta {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    background-color: #dbeafe;
+    color: v.$color-primary-dark;
+    border-radius: 999px;
+    font-size: m.rem(13);
+    font-weight: 600;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: v.$gap * 1.5;
+
+  &__input,
+  &__select {
+    padding: 0.55rem 0.85rem;
+    border: 1px solid v.$color-border;
+    border-radius: 0.5rem;
+    font: inherit;
+    background-color: v.$color-surface;
+  }
+
+  &__input {
+    flex: 1 1 220px;
+  }
+}
+
+.button {
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &--primary {
+    background-color: v.$color-primary;
+    color: #ffffff;
+
+    &:hover {
+      background-color: v.$color-primary-dark;
+    }
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$gap;
+
+  @include m.respond-from(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-from(v.$bp-desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  @include m.card-surface(v.$color-surface, v.$color-border, v.$radius);
+  padding: v.$gap * 1.25;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: m.rem(18);
+  }
+
+  &__desc {
+    margin: 0;
+    color: v.$color-muted;
+    font-size: m.rem(14);
+  }
+
+  &__badge {
+    align-self: flex-start;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: m.rem(12);
+    font-weight: 600;
+    background-color: #f1f5f9;
+    color: v.$color-text;
+
+    &--featured {
+      background-color: #dcfce7;
+      color: v.$color-success;
+    }
+  }
+}
+
+.footer {
+  text-align: center;
+  padding: v.$gap * 1.5;
+  color: v.$color-muted;
+  font-size: m.rem(14);
+}
