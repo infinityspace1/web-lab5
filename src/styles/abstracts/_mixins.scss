@@ -1,0 +1,18 @@
+@use 'sass:math';
+
+@mixin respond-from($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin card-surface($bg, $border, $radius) {
+  background-color: $bg;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}

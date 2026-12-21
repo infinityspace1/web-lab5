@@ -1,0 +1,19 @@
+// Кольори
+$color-primary: #2f6fed;
+$color-primary-dark: #1d4ed8;
+$color-bg: #f8fafc;
+$color-surface: #ffffff;
+$color-text: #0f172a;
+$color-muted: #64748b;
+$color-border: #e2e8f0;
+$color-success: #16a34a;
+$color-warning: #d97706;
+
+// Типографіка та відступи
+$font-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+$gap: 1rem;
+$radius: 0.75rem;
+
+// Точки перелому
+$bp-tablet: 48em; // 768px
+$bp-desktop: 64em; // 1024px
