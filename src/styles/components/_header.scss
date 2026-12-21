@@ -1,0 +1,47 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.header {
+  background-color: v.$color-surface;
+  border-bottom: 1px solid v.$color-border;
+  padding: v.$gap * 0.75 v.$gap;
+
+  &__container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$gap;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: m.rem(20);
+    color: v.$color-primary;
+
+    img {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: v.$gap;
+  }
+
+  &__link {
+    font-weight: 500;
+    color: v.$color-muted;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &--active {
+      color: v.$color-primary;
+    }
+  }
+}
